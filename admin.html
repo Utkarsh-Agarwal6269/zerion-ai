@@ -136,9 +136,9 @@
             <div class="field"><label>Client Name</label><input name="name" required></div>
             <div class="field"><label>Business</label><input name="business" required></div>
             <div class="field"><label>Phone</label><input name="phone" required inputmode="tel"></div>
-            <div class="field"><label>Package / Plan</label><select name="plan"><option>Starter — ₹3,499</option><option selected>Website + AI Pro — ₹5,499</option><option>Monthly Care — ₹999/month</option><option>Lite Care — ₹500/month</option></select></div>
-            <div class="field"><label>Total Fee ₹</label><input name="total" type="number" min="0" required></div>
-            <div class="field"><label>Advance ₹</label><input name="advance" type="number" min="0" required></div>
+            <div class="field"><label>Package / Plan</label><select name="plan"><option selected>Website + Zerion AI Complete — ₹6,999</option><option>Website + Zerion AI + .in Domain — ₹8,199</option><option>Website + Zerion AI + Monthly Care — ₹6,999 + ₹999/mo</option><option>Lite Care Plan — ₹500/month</option><option>Full Care Plan — ₹999/month</option></select></div>
+            <div class="field"><label>Total Fee ₹</label><input name="total" type="number" min="0" value="6999" required></div>
+            <div class="field"><label>Advance ₹</label><input name="advance" type="number" min="0" value="3500" required></div>
             <button class="btn btn-primary" type="submit">Add Client</button>
           </form>
           <div class="client-list" id="client-list"></div>
@@ -153,8 +153,8 @@
             <div class="field"><label>Client Name</label><input name="client" value="Aarav Sharma"></div>
             <div class="field"><label>Business Name</label><input name="business" value="Agra Digital Services"></div>
             <div class="field"><label>Address</label><textarea name="address">Agra, Uttar Pradesh</textarea></div>
-            <div class="field"><label>Total Fee (₹)</label><input name="total" type="number" value="5499"></div>
-            <div class="field"><label>Advance Amount (₹)</label><input name="advance" type="number" value="2749"></div>
+            <div class="field"><label>Total Fee (₹)</label><input name="total" type="number" value="6999"></div>
+            <div class="field"><label>Advance Amount (₹)</label><input name="advance" type="number" value="3500"></div>
             <div class="field"><label>Domain Name</label><input name="domain" value="yourbusiness.in"></div>
             <div class="field"><label>Delivery Days</label><input name="days" type="number" value="5"></div>
           </form>
@@ -201,14 +201,14 @@
     function seedData() {
       if (!localStorage.getItem("zs_leads")) {
         localStorage.setItem("zs_leads", JSON.stringify([
-          {id:"lead-agra-1",name:"Aarav Sharma",business:"Agra Growth Studio",phone:"9876543210",service:"Website + Zerion AI Pro",status:"New",date:"2026-11-20T10:00:00.000Z"},
-          {id:"lead-agra-2",name:"Meera Gupta",business:"Taj Food Corner",phone:"9123456780",service:"Starter Business Website",status:"Demo Sent",date:"2026-11-24T12:30:00.000Z"}
+          {id:"lead-agra-1",name:"Aarav Sharma",business:"Agra Growth Studio",phone:"9876543210",service:"Website + Zerion AI Complete",status:"New",date:"2026-11-20T10:00:00.000Z"},
+          {id:"lead-agra-2",name:"Meera Gupta",business:"Taj Food Corner",phone:"9123456780",service:"Website + Zerion AI Complete",status:"Demo Sent",date:"2026-11-24T12:30:00.000Z"}
         ]));
       }
       if (!localStorage.getItem("zs_clients")) {
         localStorage.setItem("zs_clients", JSON.stringify([
-          {id:"client-1",name:"Utkarsh Agarwal",business:"Expert Fintech",phone:"7505291647",plan:"Website + AI Pro — ₹5,499",total:5499,advance:2749,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:true},
-          {id:"client-2",name:"Zerion Client",business:"Gramin Swad",phone:"7505291647",plan:"Starter — ₹3,499",total:3499,advance:1749,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:false}
+          {id:"client-1",name:"Utkarsh Agarwal",business:"Expert Fintech",phone:"7505291647",plan:"Website + Zerion AI Complete — ₹6,999",total:6999,advance:3500,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:true},
+          {id:"client-2",name:"Zerion Client",business:"Gramin Swad",phone:"7505291647",plan:"Website + Zerion AI Complete — ₹6,999",total:6999,advance:3500,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:false}
         ]));
       }
     }
@@ -279,8 +279,8 @@
     function checkbox(client,field,label) { return '<label><input type="checkbox" data-client-check="' + client.id + '" data-field="' + field + '"' + (client[field] ? " checked" : "") + '> ' + label + '</label>'; }
     document.querySelector('#client-form [name="plan"]').addEventListener("change",function(event){
       var form=document.getElementById("client-form");
-      if(event.target.value.indexOf("₹3,499")>=0){form.total.value=3499;form.advance.value=1749;}
-      if(event.target.value.indexOf("₹5,499")>=0){form.total.value=5499;form.advance.value=2749;}
+      if(event.target.value.indexOf("₹8,199")>=0){form.total.value=8199;form.advance.value=4100;}
+      else if(event.target.value.indexOf("₹6,999")>=0){form.total.value=6999;form.advance.value=3500;}
     });
     document.getElementById("client-form").addEventListener("submit",function(event) {
       event.preventDefault(); var form=event.currentTarget; var clients=getClients();
@@ -296,9 +296,9 @@
         '<h1>Website Development &amp; AI Integration Agreement</h1><p class="contract-meta">Zerion AI &amp; Web Studio · Agra, Uttar Pradesh</p>' +
         '<p>This Agreement is entered into between <strong>' + escapeHtml(data.client) + '</strong>, representing <strong>' + escapeHtml(data.business) + '</strong>, with its address at <strong>' + escapeHtml(data.address) + '</strong> (the “Client”), and <strong>Utkarsh Agarwal</strong>, operating as Zerion AI &amp; Web Studio, Agra, Uttar Pradesh (the “Developer”).</p>' +
         '<h2>1. Scope of Work</h2><p>The Developer will design, build, and deploy a mobile-ready business website with WhatsApp lead integration and/or the branded Zerion AI assistant. The project domain will be <strong>' + escapeHtml(data.domain) + '</strong>.</p>' +
-        '<h2>2. Commercials &amp; Delivery</h2><p>The total project fee is <strong>' + rupees(data.total) + '</strong>, of which <strong>' + rupees(data.advance) + '</strong> is payable as an advance. Delivery is targeted within <strong>' + data.days + ' days</strong> following receipt of content, assets, domain access, and advance payment.</p>' +
+        '<h2>2. Commercials &amp; Delivery</h2><p>The Website + Zerion AI Complete package is <strong>₹6,999 one-time</strong>, of which <strong>₹3,500</strong> is payable as the 50% advance for the default package (adjusted fee: <strong>' + rupees(data.total) + '</strong>; advance recorded: <strong>' + rupees(data.advance) + '</strong>). Delivery is targeted within <strong>' + data.days + ' days</strong> following receipt of content, assets, domain access, and advance payment.</p>' +
         '<h2>3. Intellectual Property</h2><p>Upon full settlement, the Client receives the website’s usable project materials for its business purpose. Zerion AI intellectual property, including the proprietary embeddable engine and implementation code distributed through <strong>zerion.js</strong>, remains the Developer’s licensed software. The Developer grants the Client a non-exclusive, non-transferable project license to use and embed zerion.js for the contracted website, subject to no reverse engineering, sublicensing, or competing redistribution.</p>' +
-        '<h2>4. Hosting, Care &amp; Revisions</h2><p>Domain, hosting, third-party, or paid platform costs are payable separately unless expressly included. Care-plan and support terms apply only when purchased.</p>' +
+        '<h2>4. Domain, Hosting, Care &amp; Revisions</h2><p>The domain name is excluded from the setup fee and is billed at actual registrar cost or <strong>₹1,200/year managed</strong>, with the Client retaining 100% ownership of the domain. Lifetime hosting and SSL are included with the Complete package. Optional care plans are <strong>₹500/month Lite</strong> or <strong>₹999/month Full</strong>; the first month is completely free. Care includes eligible menu, price, photo, offer, banner and Zerion AI knowledge updates with priority support.</p>' +
         '<h2>5. Acceptance &amp; Jurisdiction</h2><p>Written approval, deployment, or use of the delivered project constitutes acceptance. This Agreement is governed by the laws of India, and courts having jurisdiction in Agra, Uttar Pradesh shall have exclusive jurisdiction.</p>' +
         '<p><strong>Signed on:</strong> ' + new Date().toLocaleDateString("en-IN") + '</p><div class="contract-signatures"><div class="signature"><strong>Utkarsh Agarwal</strong><br>Developer</div><div class="signature"><strong>' + escapeHtml(data.client) + '</strong><br>Client</div></div>';
     }
