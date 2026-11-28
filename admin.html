@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#070D19">
   <title>Zerion AI — Admin OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --canvas:#FAF8F5; --paper:#FFFFFF; --charcoal:#141413; --terracotta:#C85A32;
-      --terracotta-hover:#B04A25; --sage:#1E6B52; --text:#141413; --muted:#5C5953;
-      --border:#E5E0D8; --danger:#A83A32; --ivory:#F7F5F0;
-      --shadow:0 12px 32px -12px rgba(20,20,19,.08);
+      --canvas:#F4F7FB; --paper:#FFFFFF; --charcoal:#070D19; --terracotta:#2563EB;
+      --terracotta-hover:#1D4ED8; --sage:#059669; --text:#111827; --muted:#64748B;
+      --border:#DFE6EF; --danger:#DC2626; --ivory:#FFFFFF;
+      --shadow:0 12px 32px -12px rgba(7,13,25,.10);
     }
     * { box-sizing:border-box; }
     body { margin:0; min-width:320px; color:var(--text); background:var(--canvas); font-family:"Plus Jakarta Sans",ui-sans-serif,sans-serif; }
@@ -21,7 +21,7 @@
     button { cursor:pointer; }
     a { color:inherit; text-decoration:none; }
     h1,h2 { font-family:"Instrument Serif",Georgia,serif; font-weight:400; }
-    .login-screen { min-height:100vh; display:grid; place-items:center; padding:20px; background:radial-gradient(circle at 50% 8%,rgba(200,90,50,.09),transparent 23rem),var(--canvas); }
+    .login-screen { min-height:100vh; display:grid; place-items:center; padding:20px; background:radial-gradient(circle at 50% 8%,rgba(37,99,235,.10),transparent 23rem),var(--canvas); }
     .login-card { width:min(420px,100%); border:1px solid var(--border); border-radius:16px; padding:30px; background:var(--paper); box-shadow:var(--shadow); }
     .login-card h1 { margin:8px 0 6px; font-size:38px; } .login-card p { margin:0 0 20px; color:var(--muted); }
     .login-error { display:none; margin:12px 0; color:var(--danger); font-size:13px; }
@@ -90,7 +90,7 @@
 <body>
   <div class="login-screen" id="login-screen">
     <div class="login-card">
-      <div class="kicker" style="color:#C85A32;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em">Private Agency OS</div>
+      <div class="kicker" style="color:#2563EB;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em">Private Agency OS</div>
       <h1>Zerion Admin</h1>
       <p>Sign in to manage leads and projects.</p>
       <form id="login-form">
@@ -124,6 +124,7 @@
 
       <section class="view" id="clients-view">
         <div class="view-header"><div><h2>Clients &amp; Payment Checklist</h2><p>Revenue and delivery progress.</p></div></div>
+        <div class="domain-badge" style="max-width:none;margin:0 0 16px;border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:10px 12px;color:#92400E;background:#FFF7E8;font-size:12px;font-weight:700">All website packages are one-time setup fees. Domain name (.in / .com) is billed separately at actuals (or ₹1,200/yr managed) so you own 100% of your domain.</div>
         <div class="summary-grid">
           <div class="card summary-card"><small>Total Revenue</small><strong id="total-revenue">₹0</strong></div>
           <div class="card summary-card"><small>Collected Amount</small><strong id="collected-amount">₹0</strong></div>
@@ -135,6 +136,7 @@
             <div class="field"><label>Client Name</label><input name="name" required></div>
             <div class="field"><label>Business</label><input name="business" required></div>
             <div class="field"><label>Phone</label><input name="phone" required inputmode="tel"></div>
+            <div class="field"><label>Package / Plan</label><select name="plan"><option>Starter — ₹3,499</option><option selected>Website + AI Pro — ₹5,499</option><option>Monthly Care — ₹999/month</option><option>Lite Care — ₹500/month</option></select></div>
             <div class="field"><label>Total Fee ₹</label><input name="total" type="number" min="0" required></div>
             <div class="field"><label>Advance ₹</label><input name="advance" type="number" min="0" required></div>
             <button class="btn btn-primary" type="submit">Add Client</button>
@@ -151,8 +153,8 @@
             <div class="field"><label>Client Name</label><input name="client" value="Aarav Sharma"></div>
             <div class="field"><label>Business Name</label><input name="business" value="Agra Digital Services"></div>
             <div class="field"><label>Address</label><textarea name="address">Agra, Uttar Pradesh</textarea></div>
-            <div class="field"><label>Total Fee (₹)</label><input name="total" type="number" value="7999"></div>
-            <div class="field"><label>Advance Amount (₹)</label><input name="advance" type="number" value="3999"></div>
+            <div class="field"><label>Total Fee (₹)</label><input name="total" type="number" value="5499"></div>
+            <div class="field"><label>Advance Amount (₹)</label><input name="advance" type="number" value="2749"></div>
             <div class="field"><label>Domain Name</label><input name="domain" value="yourbusiness.in"></div>
             <div class="field"><label>Delivery Days</label><input name="days" type="number" value="5"></div>
           </form>
@@ -205,8 +207,8 @@
       }
       if (!localStorage.getItem("zs_clients")) {
         localStorage.setItem("zs_clients", JSON.stringify([
-          {id:"client-1",name:"Utkarsh Agarwal",business:"Expert Fintech",phone:"7505291647",total:7999,advance:3999,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:true},
-          {id:"client-2",name:"Zerion Client",business:"Gramin Swad",phone:"7505291647",total:7999,advance:3999,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:false}
+          {id:"client-1",name:"Utkarsh Agarwal",business:"Expert Fintech",phone:"7505291647",plan:"Website + AI Pro — ₹5,499",total:5499,advance:2749,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:true},
+          {id:"client-2",name:"Zerion Client",business:"Gramin Swad",phone:"7505291647",plan:"Starter — ₹3,499",total:3499,advance:1749,advancePaid:true,assetsReady:true,liveDeployed:true,finalPaid:false,carePlan:false}
         ]));
       }
     }
@@ -275,9 +277,14 @@
       });
     }
     function checkbox(client,field,label) { return '<label><input type="checkbox" data-client-check="' + client.id + '" data-field="' + field + '"' + (client[field] ? " checked" : "") + '> ' + label + '</label>'; }
+    document.querySelector('#client-form [name="plan"]').addEventListener("change",function(event){
+      var form=document.getElementById("client-form");
+      if(event.target.value.indexOf("₹3,499")>=0){form.total.value=3499;form.advance.value=1749;}
+      if(event.target.value.indexOf("₹5,499")>=0){form.total.value=5499;form.advance.value=2749;}
+    });
     document.getElementById("client-form").addEventListener("submit",function(event) {
       event.preventDefault(); var form=event.currentTarget; var clients=getClients();
-      clients.unshift({id:"client-"+Date.now(),name:form.name.value.trim(),business:form.business.value.trim(),phone:cleanPhone(form.phone.value),total:Number(form.total.value||0),advance:Number(form.advance.value||0),advancePaid:false,assetsReady:false,liveDeployed:false,finalPaid:false,carePlan:false});
+      clients.unshift({id:"client-"+Date.now(),name:form.name.value.trim(),business:form.business.value.trim(),phone:cleanPhone(form.phone.value),plan:form.plan.value,total:Number(form.total.value||0),advance:Number(form.advance.value||0),advancePaid:false,assetsReady:false,liveDeployed:false,finalPaid:false,carePlan:false});
       localStorage.setItem("zs_clients",JSON.stringify(clients)); form.reset(); renderClients();
     });
 
